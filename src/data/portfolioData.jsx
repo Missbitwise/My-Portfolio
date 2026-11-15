@@ -17,8 +17,9 @@ import {
   SiPostman,
   SiGit,
   SiTypescript,
-  SiPrisma,
-  SiRedis
+  SiPrisma, 
+  SiRedis,
+  SiGithubactions
 } from 'react-icons/si';
 import { FaJava, FaLinkedin } from 'react-icons/fa';
 import { Sparkles, MapPin, CreditCard, Code2, Layout, Server, Database, Wrench, Mail } from 'lucide-react';
@@ -58,6 +59,7 @@ export const DATA = {
     { label: "Home", href: "#hero" },
     { label: "About", href: "#about" },
     { label: "Skills", href: "#skills" },
+    { label: "Experience", href: "#experience" },
     { label: "Projects", href: "#projects" },
     { label: "Contact", href: "#contact" },
   ],
@@ -69,9 +71,11 @@ export const DATA = {
       "My primary expertise is in frontend & backend JavaScript development using React, Next.js, Node.js, Express, and MongoDB. I focus on writing modular code, optimizing performance, and designing responsive interfaces."
     ],
     highlights: [
-      { title: "Frontend Engineering", desc: "React, Next.js, Redux Toolkit, Tailwind CSS" },
-      { title: "Backend & APIs", desc: "Node.js, Express, REST APIs, JWT Auth" },
-      { title: "Database Systems", desc: "MongoDB, MySQL, PostgreSQL" },
+      { title: "Backend", desc: "Node.js, Express.js, REST APIs, WebSockets, Socket.IO, JWT, OAuth, Redis" },
+      { title: "Frontend", desc: "React.js, Next.js, Tailwind CSS, Bootstrap, Zustand, Framer Motion" },
+      { title: "Databases", desc: "PostgreSQL, MongoDB, MySQL, Supabase, node-postgres (pg)" },
+      { title: "Cloud & DevOps", desc: "AWS, Docker, CI/CD with GitHub Actions, Render, Netlify" },
+      { title: "Tools", desc: "Git, GitHub, VS Code, Postman, Firebase, ImageKit, pgvector, BullMQ" },
     ]
   },
   skills: {
@@ -95,6 +99,25 @@ export const DATA = {
       { name: "Postman", category: "API Testing", icon: <SiPostman className="w-6 h-6 text-orange-400" /> },
       { name: "Framer Motion", category: "Animation", icon: <SiFramer className="w-6 h-6 text-pink-500" /> },
       { name: "Vite", category: "Tooling", icon: <SiVite className="w-6 h-6 text-purple-400" /> },
+    ]
+  },
+  experience: {
+    badge: "Career",
+    title: "Experience",
+    items: [
+      {
+        company: "DEZAI Technologies",
+        role: "Full Stack Developer Intern",
+        period: "Nov 2026 – Present",
+        website: "https://dezai.org/",
+        linkedin: "https://www.linkedin.com/company/dezaiai/posts/",
+        responsibilities: [
+          "Developing Node.js and Express.js APIs for chat functionality, including message CRUD operations, request handling, and database integration.",
+          "Working on WebSocket-based real-time communication and streaming to enable data exchange between clients and the server.",
+          "Developing PostgreSQL schemas and integrating Supabase using node-postgres (pg) for chat data management.",
+          "Developing JWT-based authentication and authorization using middleware, protected API endpoints, role-based access control (RBAC), and multi-role user management."
+        ]
+      }
     ]
   },
   projects: {
@@ -175,6 +198,8 @@ export const DATA = {
           { name: "Redis", icon: <SiRedis className="text-red-400" /> },
           { name: "BullMQ", icon: <Wrench className="text-red-400" /> },
           { name: "JWT", icon: <Code2 className="text-amber-400" /> },
+          { name: "Docker", icon: <SiDocker className="text-blue-500" /> },
+          { name: "GitHub Actions", icon: <SiGithubactions className="text-gray-200" /> },
         ],
         details: {
           overview: "Legalbuddy is an AI-powered legal assistance backend that answers user questions using a searchable collection of legal documents. It combines retrieval-augmented generation (RAG) with conversational history to provide contextual answers and identify the sources used.",
@@ -190,6 +215,10 @@ export const DATA = {
             {
               title: "Secure Authentication & Background Processing",
               description: "Added account and authentication modules, plus a Redis and BullMQ job pipeline for legal-document processing. The backend also includes a dedicated voice module."
+            },
+            {
+              title: "Containerization & CI/CD",
+              description: "Containerized the backend with Docker and configured GitHub Actions to automate the CI/CD workflow for consistent validation and deployment readiness."
             }
           ],
           keyFeatures: [
@@ -198,7 +227,9 @@ export const DATA = {
             "Source metadata attached to AI responses",
             "User-scoped conversation and message persistence",
             "Legal-document ingestion jobs",
-            "Voice-related API module"
+            "Voice-related API module",
+            "Docker containerization",
+            "Automated CI/CD workflow with GitHub Actions"
           ]
         }
       },
