@@ -8,6 +8,7 @@ import Experience from './components/Experience';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import ProjectDetail from './pages/ProjectDetail';
+import ProjectsPage from './pages/ProjectsPage';
 import CustomCursor from './components/CustomCursor';
 
 function HomePage() {
@@ -34,6 +35,7 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/project/:id" element={<ProjectDetail />} />
         </Routes>
       </BrowserRouter>

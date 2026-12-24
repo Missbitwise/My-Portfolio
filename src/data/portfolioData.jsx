@@ -7,11 +7,9 @@ import {
   SiSocketdotio, 
   SiTailwindcss, 
   SiNextdotjs, 
-  SiFramer, 
   SiGithub, 
   SiCloudinary, 
   SiDocker, 
-  SiVite, 
   SiJavascript,
   SiPostgresql,
   SiPostman,
@@ -19,10 +17,11 @@ import {
   SiTypescript,
   SiPrisma, 
   SiRedis,
-  SiGithubactions
+  SiGithubactions,
+  SiRabbitmq
 } from 'react-icons/si';
-import { FaJava, FaLinkedin } from 'react-icons/fa';
-import { Sparkles, MapPin, CreditCard, Code2, Layout, Server, Database, Wrench, Mail } from 'lucide-react';
+import { FaLinkedin } from 'react-icons/fa';
+import { Sparkles, MapPin, CreditCard, Code2, Layout, Server, Database, Wrench, Mail, ShieldCheck } from 'lucide-react';
 
 export const DATA = {
   profile: {
@@ -84,21 +83,21 @@ export const DATA = {
     subtitle: "Technologies and frameworks I work with daily to build production-grade web applications.",
     items: [
       { name: "React.js", category: "Frontend", icon: <SiReact className="w-6 h-6 text-cyan-400" /> },
-      { name: "Next.js", category: "Frontend", icon: <SiNextdotjs className="w-6 h-6 text-white" /> },
       { name: "JavaScript", category: "Language", icon: <SiJavascript className="w-6 h-6 text-yellow-400" /> },
       { name: "Node.js", category: "Backend", icon: <SiNodedotjs className="w-6 h-6 text-green-500" /> },
       { name: "Express.js", category: "Backend", icon: <SiExpress className="w-6 h-6 text-gray-200" /> },
       { name: "MongoDB", category: "Database", icon: <SiMongodb className="w-6 h-6 text-green-500" /> },
       { name: "Tailwind CSS", category: "Frontend", icon: <SiTailwindcss className="w-6 h-6 text-cyan-400" /> },
-      { name: "Redux Toolkit", category: "State", icon: <SiRedux className="w-6 h-6 text-purple-400" /> },
       { name: "PostgreSQL", category: "Database", icon: <SiPostgresql className="w-6 h-6 text-blue-400" /> },
-      { name: "Java", category: "Language", icon: <FaJava className="w-6 h-6 text-red-400" /> },
+      { name: "Prisma", category: "Database", icon: <SiPrisma className="w-6 h-6 text-cyan-300" /> },
+      { name: "Redis", category: "Database", icon: <SiRedis className="w-6 h-6 text-red-400" /> },
+      { name: "RabbitMQ", category: "Message Broker", icon: <SiRabbitmq className="w-6 h-6 text-orange-400" /> },
+      { name: "OAuth", category: "Authentication", icon: <ShieldCheck className="w-6 h-6 text-emerald-400" /> },
       { name: "Socket.IO", category: "Real-Time", icon: <SiSocketdotio className="w-6 h-6 text-white" /> },
       { name: "Docker", category: "DevOps", icon: <SiDocker className="w-6 h-6 text-blue-500" /> },
+      { name: "GitHub Actions", category: "CI/CD", icon: <SiGithubactions className="w-6 h-6 text-blue-400" /> },
       { name: "Git & GitHub", category: "Version Control", icon: <SiGit className="w-6 h-6 text-orange-500" /> },
       { name: "Postman", category: "API Testing", icon: <SiPostman className="w-6 h-6 text-orange-400" /> },
-      { name: "Framer Motion", category: "Animation", icon: <SiFramer className="w-6 h-6 text-pink-500" /> },
-      { name: "Vite", category: "Tooling", icon: <SiVite className="w-6 h-6 text-purple-400" /> },
     ]
   },
   experience: {
@@ -275,31 +274,82 @@ export const DATA = {
         id: "vingo-food-delivery",
         title: "Vingo Food Delivery",
         hook: "End-to-end food delivery platform with live driver tracking on a map — orders placed, paid, and tracked in real time.",
-        description: "Full-stack food delivery platform featuring real-time order tracking with Socket.IO, secure Razorpay payments, and user authentication.",
+        description: "Developed a full-stack food ordering platform using React, JavaScript, Node.js, Express.js, MongoDB, and Mongoose, with role-based workflows for customers, shop owners, delivery partners, and administrators. Integrated Google OAuth 2.0 for identity verification and sign-in, and Cloudinary for cloud-based storage and delivery of shop and menu images. Implemented city-based restaurant discovery, persistent carts, multi-vendor order processing, and online payments with Razorpay, including payment verification and webhook handling. Built real-time order notifications and delivery tracking using Socket.IO, with live location updates and OTP-based delivery confirmation.",
         image: "/project-view/Vingo-food.png",
         liveLink: "https://vingo-food-delivery-yi6q.onrender.com/home",
         githubLink: "https://github.com/Missbitwise/Vingo-food-delivery",
         borderColor: "hover:border-pink-400/50",
         techItems: [
           { name: "React", icon: <SiReact className="text-cyan-400" /> },
-          { name: "Redux Toolkit", icon: <SiRedux className="text-purple-400" /> },
+          { name: "JavaScript", icon: <SiJavascript className="text-yellow-400" /> },
           { name: "Node.js", icon: <SiNodedotjs className="text-green-500" /> },
-          { name: "Express", icon: <SiExpress className="text-gray-200" /> },
+          { name: "Express.js", icon: <SiExpress className="text-gray-200" /> },
           { name: "MongoDB", icon: <SiMongodb className="text-green-500" /> },
+          { name: "Mongoose", icon: <Database className="text-emerald-400" /> },
+          { name: "Google OAuth 2.0", icon: <ShieldCheck className="text-blue-400" /> },
+          { name: "Cloudinary", icon: <SiCloudinary className="text-blue-300" /> },
           { name: "Socket.IO", icon: <SiSocketdotio className="text-white" /> },
           { name: "Razorpay", icon: <CreditCard className="text-blue-500" /> },
         ],
         details: {
-          overview: "Vingo is an end-to-end food delivery platform built on the MERN stack that connects customers, restaurants, and delivery drivers with real-time tracking and automated payments.",
+          overview: "Vingo is a full-stack food ordering and delivery platform built with React, Node.js, Express.js, and MongoDB. It supports customer, shop owner, delivery partner, and administrator roles, connecting restaurant discovery, ordering, payment, and delivery workflows.",
           engineeringStory: [
             {
-              title: "Real-Time Driver Geospatial Tracking",
-              description: "Replaced heavy HTTP polling with bidirectional Socket.io web sockets and Google Maps JavaScript API to broadcast driver GPS coordinates live to customer maps."
+              title: "Role-Based Ordering Workflows",
+              description: "Built separate workflows for customers, shop owners, delivery partners, and administrators, supporting city-based restaurant discovery, persistent carts, and multi-vendor order processing."
+            },
+            {
+              title: "Payment Processing and Authentication",
+              description: "Integrated Razorpay with payment verification and webhook handling, and added Google OAuth 2.0 for authentication."
+            },
+            {
+              title: "Shop and Menu Image Delivery",
+              description: "Used Cloudinary to store and deliver restaurant and menu images."
+            },
+            {
+              title: "Live Order and Delivery Updates",
+              description: "Implemented real-time order notifications and delivery tracking with Socket.IO, live location updates, and OTP-based delivery confirmation."
             }
           ],
           keyFeatures: [
-            "Live delivery driver map tracking with Google Maps & Socket.io",
-            "Automated Razorpay checkout integration with cryptographic webhook validation"
+            "Role-based access for customers, shop owners, delivery partners, and administrators",
+            "City-based restaurant discovery and persistent carts",
+            "Multi-vendor order processing",
+            "Razorpay payments with verification and webhook handling",
+            "Google OAuth 2.0 authentication",
+            "Cloudinary image storage and delivery",
+            "Real-time order notifications and live delivery location tracking",
+            "OTP-based delivery confirmation"
+          ]
+        }
+      },
+      {
+        id: "daymark",
+        title: "Daymark",
+        hook: "An AI-powered productivity planner for thoughtful task planning, routines, reminders, and shared progress.",
+        description: "Built a productivity platform using TypeScript, Express, PostgreSQL, and an Electron desktop app for task planning and reminders. Integrated a Gemini-powered AI assistant with server-side productivity tools; it creates draft task plans that users review and approve before they are added to the planner. Implemented Google OAuth sign-in with Google ID token verification, alongside secure account sessions using JWT access and refresh tokens. Developed recurring routines, timezone-aware reminders, notes, and daily, weekly, and monthly productivity analytics. Added social productivity features, including friend requests, shared productivity summaries, leaderboards, and user blocking.",
+        image: "/project-view/Day-mark.png",
+        liveLink: "https://daymark-fe.vercel.app/",
+        githubLink: "https://github.com/Missbitwise/Daymark-be",
+        borderColor: "hover:border-violet-400/50",
+        techItems: [
+          { name: "TypeScript", icon: <SiTypescript className="text-blue-400" /> },
+          { name: "Express", icon: <SiExpress className="text-gray-200" /> },
+          { name: "PostgreSQL", icon: <SiPostgresql className="text-blue-400" /> },
+          { name: "Electron", icon: <Layout className="text-cyan-300" /> },
+          { name: "Gemini", icon: <Sparkles className="text-purple-400" /> },
+          { name: "JWT", icon: <Code2 className="text-amber-400" /> },
+          { name: "Google OAuth", icon: <ShieldCheck className="text-emerald-400" /> },
+        ],
+        details: {
+          overview: "Daymark is an AI-powered productivity planner with a desktop app, secure authentication, routines, timezone-aware reminders, and social productivity tools.",
+          engineeringStory: [],
+          keyFeatures: [
+            "AI-generated draft task plans reviewed and approved by users",
+            "Google OAuth with JWT access and refresh sessions",
+            "Recurring routines, timezone-aware reminders, and notes",
+            "Daily, weekly, and monthly productivity analytics",
+            "Friend requests, shared summaries, leaderboards, and blocking"
           ]
         }
       }

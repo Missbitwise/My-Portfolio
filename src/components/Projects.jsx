@@ -4,8 +4,17 @@ import { SiGithub } from 'react-icons/si';
 import SectionHeader from './common/SectionHeader';
 import { DATA } from '../data/portfolioData';
 
-export default function Projects() {
+export default function Projects({ showAll = false }) {
   const navigate = useNavigate();
+  const projectItems = [...DATA.projects.items];
+  const resumeIndex = projectItems.findIndex((project) => project.id === 'ai-resume-builder');
+  const daymarkIndex = projectItems.findIndex((project) => project.id === 'daymark');
+
+  if (resumeIndex !== -1 && daymarkIndex !== -1) {
+    [projectItems[resumeIndex], projectItems[daymarkIndex]] = [projectItems[daymarkIndex], projectItems[resumeIndex]];
+  }
+
+  const projects = showAll ? projectItems : projectItems.slice(0, 4);
 
   return (
     <section id="projects" className="py-24 px-6 lg:px-20 relative z-10 scroll-mt-24">
@@ -14,8 +23,8 @@ export default function Projects() {
         <SectionHeader badge={DATA.projects.badge} title={DATA.projects.title} subtitle={DATA.projects.subtitle} />
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {DATA.projects.items.map((project) => (
+        <div className={showAll ? "mx-auto flex max-w-4xl flex-col gap-8" : "grid grid-cols-1 md:grid-cols-2 gap-8"}>
+          {projects.map((project) => (
             <div
               key={project.id}
               className="group flex flex-col bg-[#080718]/80 backdrop-blur-xl border border-white/10 rounded-3xl overflow-hidden transition-all duration-300 hover:border-white/25 hover:shadow-2xl hover:shadow-black/50"
@@ -23,13 +32,13 @@ export default function Projects() {
               {/* Image → opens modal */}
               <button
                 onClick={() => navigate(`/project/${project.id}`)}
-                className="relative h-52 sm:h-60 overflow-hidden bg-black/40 block w-full cursor-pointer"
+                className={`relative ${showAll ? "h-64 sm:h-80 lg:h-96" : "h-52 sm:h-60"} overflow-hidden bg-black/40 block w-full cursor-pointer`}
                 aria-label={`View details for ${project.title}`}
               >
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                  className={`w-full h-full ${showAll ? "object-contain" : "object-cover"} group-hover:scale-[1.04] transition-transform duration-500`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#080718] via-[#080718]/20 to-transparent" />
                 {/* View Details center overlay */}
@@ -105,6 +114,17 @@ export default function Projects() {
             </div>
           ))}
         </div>
+
+        {!showAll && (
+          <div className="mt-10 flex justify-center">
+            <button
+              onClick={() => navigate('/projects')}
+              className="flex items-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-6 py-3 text-sm font-semibold text-cyan-200 transition hover:border-cyan-300/60 hover:bg-cyan-500/20"
+            >
+              View All Projects <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+        )}
 
       </div>
     </section>
